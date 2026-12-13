@@ -107,17 +107,27 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;500;600&family=Marck+Script&display=swap"
     />
-    <link rel="stylesheet" href="style.css?v=5" />
+    <link rel="stylesheet" href="style.css?v=6" />
   </head>
   <body>
     <nav class="band top">
       <div class="in">
         <a class="mono" href="#" aria-label="Bugaenko Interior, на початок">BJ</a>
-        <ul>
+        <button
+          class="burger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu"
+          aria-label="Відкрити меню"
+        >
+          <span></span><span></span>
+        </button>
+        <ul id="menu">
           <li><a href="#works">Роботи</a></li>
           <li><a href="#process">Етапи</a></li>
           <li><a href="#services">Послуги</a></li>
           <li><a href="#contact">Контакти</a></li>
+          <li class="menu-phone"><a href="tel:+380680151682">+38 (068) 015 16 82</a></li>
         </ul>
       </div>
     </nav>
@@ -457,6 +467,6 @@
       <button type="button" class="lb-close" aria-label="Закрити">×</button>
     </dialog>
 
-    <script src="main.js?v=1" defer></script>
+    <script src="main.js?v=2" defer></script>
   </body>
 </html>

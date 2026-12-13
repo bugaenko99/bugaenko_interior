@@ -1,3 +1,30 @@
+// Mobile menu
+(() => {
+  const nav = document.querySelector(".top");
+  const btn = nav && nav.querySelector(".burger");
+  if (!btn) return;
+  const mq = matchMedia("(max-width: 640px)");
+
+  const set = (open) => {
+    nav.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", open);
+    btn.setAttribute("aria-label", open ? "Закрити меню" : "Відкрити меню");
+  };
+
+  btn.addEventListener("click", () => set(!nav.classList.contains("open")));
+  nav.querySelectorAll("#menu a").forEach((a) =>
+    a.addEventListener("click", () => set(false))
+  );
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("open")) {
+      set(false);
+      btn.focus();
+    }
+  });
+  mq.addEventListener("change", () => set(false));
+})();
+
 // Lightbox for project renders
 (() => {
   const dlg = document.getElementById("lightbox");

@@ -35,6 +35,33 @@ h3{font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.1}
 .top ul{list-style:none;display:flex;gap:clamp(14px,3vw,44px);margin:0;padding:0;font-size:clamp(.92rem,1.2vw,1.05rem);font-weight:500}
 .top ul a{text-decoration:none;color:var(--muted)}
 .top ul a:hover{color:var(--graphite)}
+.burger,.menu-phone{display:none}
+
+/* mobile menu: burger opens a full-height sheet under the bar */
+@media (max-width:640px){
+  .top{--nav-h:56px}
+  .top .in{min-height:var(--nav-h);padding-block:8px}
+  .burger{display:grid;place-content:center;gap:7px;width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none;cursor:pointer}
+  .burger span{display:block;width:24px;height:1.5px;background:var(--graphite);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .burger[aria-expanded=true] span:first-child{transform:translateY(4.25px) rotate(45deg)}
+  .burger[aria-expanded=true] span:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+
+  /* .top has backdrop-filter, so it is the containing block: absolute under it */
+  .top ul{position:absolute;top:100%;left:0;right:0;height:calc(100dvh - var(--nav-h));
+    flex-direction:column;gap:0;padding:12px max(var(--gut),env(safe-area-inset-left,0px)) 32px;
+    background:var(--stone);border-top:1px solid var(--seam);overflow-y:auto;
+    opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .3s cubic-bezier(.2,.7,.2,1),visibility 0s .3s}
+  .top.open ul{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.7,.2,1)}
+  .top ul li{border-bottom:1px solid var(--seam)}
+  .top ul a{display:block;padding:18px 0;font:2.2rem/1.1 var(--f-display);color:var(--graphite)}
+  .top ul .menu-phone{display:block;border:0;margin-top:auto}
+  .top ul .menu-phone a{font:600 1.05rem/1.4 var(--f-body);padding:24px 0 0}
+  body.menu-open{overflow:hidden}
+}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){
+  .top ul,.top.open ul,.burger span{transition:none}
+  .top ul{transform:none}
+}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 24px;border-radius:999px;text-decoration:none;font:600 .95rem/1.2 var(--f-body);border:1px solid var(--graphite);transition:background-color .2s,color .2s}
